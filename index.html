@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaPlay</title>
+
+<link rel="icon" href="BGS-circle-HD.png">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<h1 class="logo">
+NovaPlay
+</h1>
+
+
+<div class="navlinks">
+
+<a href="index.html">
+🏠 Home
+</a>
+
+<a href="favorites.html">
+⭐ Favorites
+</a>
+
+<a href="browser.html">
+🌐 Browser
+</a>
+
+
+<a href="login.html" id="loginLink">
+👤 Login
+</a>
+
+<button id="themeToggle">
+🌙
+</button>
+
+</div>
+
+</nav>
+
+
+
+
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+Welcome to NovaPlay 🎮
+</h1>
+
+<p>
+Play hundreds of browser games.
+</p>
+
+
+<button onclick="scrollGames()">
+Browse Games
+</button>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+<section class="featured">
+
+
+<h2>
+🔥 Featured Game
+</h2>
+
+
+<div class="featured-card" onclick="openGame(games[0].file)">
+
+
+
+<img id="featuredImage">
+
+
+
+<div>
+
+<h2 id="featuredName"></h2>
+
+<p id="featuredDescription"></p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="library">
+
+
+<h2>
+🎮 Game Library
+</h2>
+
+
+<input 
+id="search"
+placeholder="🔍 Search games..."
+>
+
+
+
+<div class="games" id="gameList"></div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<script src="js/auth.js"></script>
+
+<script src="js/games.js"></script>
+
+
+
+<script>
+
+
+const gameList =
+document.getElementById("gameList");
+
+
+
+function displayGames(list){
+
+
+gameList.innerHTML="";
+
+
+
+list.forEach(game=>{
+
+
+gameList.innerHTML += `
+
+
+<div class="game-card"
+
+onclick="openGame('${game.file}')">
+
+
+<img class="game-image"
+
+src="${game.image}">
+
+
+
+<h2>${game.name}</h2>
+
+
+<p>
+🎮 ${game.category}
+</p>
+
+
+<p>
+⭐ ${game.rating}
+</p>
+
+
+</div>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+
+displayGames(games);
+
+
+
+
+
+
+function openGame(file){
+
+
+if(!requireLogin()) return;
+
+
+
+location.href =
+"game.html?game="+
+encodeURIComponent(file);
+
+
+}
+
+
+
+
+
+
+search.oninput=function(){
+
+
+let value =
+this.value.toLowerCase();
+
+
+
+displayGames(
+games.filter(game =>
+game.name.toLowerCase()
+.includes(value))
+);
+
+
+}
+
+
+
+
+
+featuredImage.src =
+games[0].image;
+
+
+featuredName.textContent =
+games[0].name;
+
+
+featuredDescription.textContent =
+games[0].description;
+
+
+
+
+
+function scrollGames(){
+
+
+document.querySelector(".library")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+
+}
+
+
+
+</script>
+
+
+
+
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>

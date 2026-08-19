@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Create Account | NovaPlay</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="login-box">
+
+
+<h1 class="logo">
+NovaPlay
+</h1>
+
+
+<h2>
+🎮 Create Account
+</h2>
+
+
+
+<input
+id="username"
+placeholder="Username"
+>
+
+
+
+<input
+id="password"
+type="password"
+placeholder="Password"
+>
+
+
+
+<input
+id="confirm"
+type="password"
+placeholder="Confirm Password"
+>
+
+
+
+<button onclick="createAccount()">
+Create Account
+</button>
+
+
+
+<p id="message"></p>
+
+
+
+<a href="login.html">
+Already have an account?
+</a>
+
+
+
+</div>
+
+
+
+
+
+<script src="js/auth.js"></script>
+
+
+<script>
+
+
+function createAccount(){
+
+
+
+let username =
+document.getElementById("username").value.trim();
+
+
+
+let password =
+document.getElementById("password").value;
+
+
+
+let confirm =
+document.getElementById("confirm").value;
+
+
+
+
+
+if(!username || !password){
+
+
+message.textContent =
+"⚠️ Fill everything";
+
+
+return;
+
+
+}
+
+
+
+
+
+if(password !== confirm){
+
+
+message.textContent =
+"❌ Passwords don't match";
+
+
+return;
+
+
+}
+
+
+
+
+
+
+if(
+createUser(username,password)
+){
+
+
+message.textContent =
+"✅ Account created!";
+
+
+
+setTimeout(()=>{
+
+location.href="login.html";
+
+},1000);
+
+
+
+}
+
+
+else{
+
+
+message.textContent =
+"❌ Username already taken";
+
+
+}
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

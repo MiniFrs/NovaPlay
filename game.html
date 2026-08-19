@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaPlay Game</title>
+
+<link rel="icon" href="BGS-circle-HD.png">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<h1 class="logo">
+NovaPlay
+</h1>
+
+
+<div class="navlinks">
+
+<a href="index.html">
+🏠 Home
+</a>
+
+
+<a href="favorites.html">
+⭐ Favorites
+</a>
+
+<a href="browser.html">
+🌐 Browser
+</a>
+
+
+<a href="login.html" id="loginLink">
+👤 Login
+</a>
+
+
+<button id="themeToggle">
+🌙
+</button>
+
+
+</div>
+
+</nav>
+
+
+
+
+
+
+<section class="player-page">
+
+
+
+<div class="game-info">
+
+
+<img id="gameImage" class="game-cover">
+
+
+
+<div>
+
+
+<h1 id="gameTitle">
+Loading...
+</h1>
+
+
+<p id="gameDescription"></p>
+
+
+<p id="gameCategory"></p>
+
+
+
+
+<button onclick="favoriteGame()">
+⭐ Favorite
+</button>
+
+
+
+<button onclick="fullscreenGame()">
+⛶ Fullscreen
+</button>
+
+
+
+<button onclick="goBack()">
+⬅ Back
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="game-container">
+
+
+<iframe
+
+id="gameFrame"
+
+allowfullscreen>
+
+</iframe>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<script src="js/auth.js"></script>
+
+<script>
+
+
+if(!requireLogin()){
+
+throw new Error("Login required");
+
+}
+
+</script>
+
+
+<script src="js/games.js"></script>
+
+
+
+<script>
+
+
+const params =
+new URLSearchParams(location.search);
+
+
+
+const file =
+decodeURIComponent(
+params.get("game")
+);
+
+
+
+const game =
+games.find(
+g=>g.file===file
+);
+
+
+
+
+if(game){
+
+
+gameTitle.textContent =
+game.name;
+
+
+gameImage.src =
+game.image;
+
+
+gameDescription.textContent =
+game.description;
+
+
+gameCategory.textContent =
+"🎮 "+game.category+
+" ⭐ "+game.rating;
+
+
+
+gameFrame.src =
+"games/"+game.file;
+
+
+}
+
+
+
+
+
+
+function favoriteGame(){
+
+
+let fav =
+JSON.parse(
+localStorage.getItem("favorites")
+)||[];
+
+
+
+if(!fav.includes(game.file)){
+
+
+fav.push(game.file);
+
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(fav)
+);
+
+
+
+alert("⭐ Added!");
+
+
+}
+
+
+}
+
+
+
+
+function fullscreenGame(){
+
+
+gameFrame.requestFullscreen();
+
+
+}
+
+
+
+
+
+function goBack(){
+
+
+location.href="index.html";
+
+
+}
+
+
+
+</script>
+
+
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaPlay Browser</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+
+<h1 class="logo">
+NovaPlay
+</h1>
+
+
+
+<div class="navlinks">
+
+
+<a href="index.html">
+🏠 Home
+</a>
+
+
+<a href="favorites.html">
+⭐ Favorites
+</a>
+
+
+<a href="browser.html">
+🌐 Browser
+</a>
+
+
+<a href="profile.html" id="loginLink">
+👤 Account
+</a>
+
+
+<button id="themeToggle">
+🌙
+</button>
+
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+<div class="browser-page">
+
+
+<h1>
+🌐 NovaPlay Browser
+</h1>
+
+
+
+<div class="browser-window">
+
+
+
+<div class="browser-top">
+
+NovaPlay Secure Window
+
+</div>
+
+
+
+
+<iframe
+
+id="browserFrame"
+
+allowfullscreen>
+
+</iframe>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<script src="js/auth.js"></script>
+
+
+
+<script>
+
+
+// Require login
+
+if(!requireLogin()){
+
+    throw new Error("Login required");
+
+}
+
+
+
+
+
+
+// ============================
+// CHANGE YOUR LINK HERE
+// ============================
+
+
+const hiddenURL =
+
+"https://h-three-ashy.vercel.app/";
+
+
+
+
+
+
+// Load website
+
+
+document.getElementById(
+"browserFrame"
+).src = hiddenURL;
+
+
+
+</script>
+
+
+
+
+
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>

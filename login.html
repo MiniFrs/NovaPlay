@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Login | NovaPlay</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="login-box">
+
+
+<h1 class="logo">
+NovaPlay
+</h1>
+
+
+<h2>
+🔐 Login
+</h2>
+
+
+
+<input
+id="username"
+placeholder="Username"
+>
+
+
+
+<input
+id="password"
+type="password"
+placeholder="Password"
+>
+
+
+
+
+<button onclick="login()">
+Login
+</button>
+
+
+
+<a href="create-account.html">
+
+<button>
+Create Account
+</button>
+
+</a>
+
+
+
+<p id="message"></p>
+
+
+</div>
+
+
+
+
+
+
+
+<script src="js/auth.js"></script>
+
+
+
+<script>
+
+
+function login(){
+
+
+let username =
+document.getElementById("username").value;
+
+
+let password =
+document.getElementById("password").value;
+
+
+
+
+if(
+loginUser(username,password)
+){
+
+
+message.textContent =
+"✅ Welcome!";
+
+
+
+setTimeout(()=>{
+
+location.href="index.html";
+
+},800);
+
+
+
+}
+
+else{
+
+
+message.textContent =
+"❌ Wrong login";
+
+
+}
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
